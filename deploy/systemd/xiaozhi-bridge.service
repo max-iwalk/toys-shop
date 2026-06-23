@@ -1,0 +1,17 @@
+[Unit]
+Description=Xiaozhi-Hermes Voice Bridge (WebSocket + FunASR + Hermes LLM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/toys_shop/xiaozhi-hermes-bridge/xiaozhi-hermes-bridge
+Environment="PATH=/home/pi/toys_shop/xiaozhi-hermes-bridge/xiaozhi-hermes-bridge/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+EnvironmentFile=/home/pi/toys_shop/.env
+ExecStart=/home/pi/toys_shop/xiaozhi-hermes-bridge/xiaozhi-hermes-bridge/.venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

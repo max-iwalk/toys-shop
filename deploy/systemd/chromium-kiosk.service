@@ -1,0 +1,16 @@
+[Unit]
+Description=Chromium Kiosk for TV UI
+After=graphical.target toys-shop.service
+Wants=graphical.target
+
+[Service]
+Type=simple
+User=pi
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/pi/.Xauthority"
+ExecStart=/usr/bin/chromium-browser --kiosk --noerrdialogs --disable-translate --disable-infobars --no-first-run --disable-features=Translate --check-for-update-interval=31536000 http://localhost:5000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

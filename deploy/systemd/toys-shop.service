@@ -1,0 +1,17 @@
+[Unit]
+Description=Toys-Shop Habit Backend (Flask + SPA)
+After=network-online.target xiaozhi-bridge.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/toys_shop
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+EnvironmentFile=/home/pi/toys_shop/.env
+ExecStart=/usr/bin/python3 backend/app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
